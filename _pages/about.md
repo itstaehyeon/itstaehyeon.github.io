@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: B.S. Student, KAIST School of Computing
+subtitle:
 
 profile:
   align: right
@@ -25,48 +25,104 @@ latest_posts:
 ---
 
 <style>
+/* Korean font for the Korean name only (subset to these 3 glyphs) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&text=%EA%B9%80%ED%83%9C%ED%98%84&display=swap");
 /* Two-column layout (desktop): name, photo, links on the left; text on the right */
 @media (min-width: 768px) {
-  .post { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 3rem; }
+  .post { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 3rem; }
   .post > header.post-header { grid-column: 1; grid-row: 1; margin-bottom: 1rem; }
-  .post > header .post-title { font-size: 2.1rem; line-height: 1.15; }
+  .post > header .post-title { font-size: 1.6rem; line-height: 1.15; }
   .post > header .desc { font-size: 0.9rem; }
   .post > article { display: contents; }
   .post .profile { grid-column: 1; grid-row: 2; float: none !important; width: 100% !important; margin: 0 0 1rem 0 !important; }
-  .post article > .clearfix { grid-column: 2; grid-row: 1 / span 4; }
-  .post article > .clearfix > :first-child { margin-top: 0; }
+  .post article > .clearfix { display: contents; }
+  .post .intro { grid-column: 2; grid-row: 1 / span 4; }
+  .post .intro > :first-child { margin-top: 0; }
+  .post .cv { grid-column: 1 / -1; grid-row: 5; margin-top: 1.5rem; }
   .post article > .social { grid-column: 1; grid-row: 3; text-align: left; }
   .post article > .social .contact-icons { font-size: 1.6rem; }
 }
 /* Name in one weight (no bold first name) */
 .post-title .font-weight-bold { font-weight: inherit !important; }
+/* Korean name beside the English name */
+.post-title::after { content: "김태현"; font-family: "Noto Sans KR", sans-serif; font-size: inherit; font-weight: inherit; color: inherit; margin-left: 0.4em; }
+/* Brand colors for affiliation links (from each site's own logo/theme) */
+article a[href^="https://coco-kaist.github.io"], article a[href^="https://hyunw.kim"] { color: #125FB8; }
+article a[href^="https://gsai.kaist.ac.kr"] { color: #004C98; }
+/* Lighter tints in dark mode so the links stay readable */
+html[data-theme="dark"] article a[href^="https://coco-kaist.github.io"], html[data-theme="dark"] article a[href^="https://hyunw.kim"] { color: #7DA7D8; }
+html[data-theme="dark"] article a[href^="https://gsai.kaist.ac.kr"] { color: #80A6CC; }
+/* Section spacing + thin line under each CV heading */
+.post .cv h3 { margin-top: 2.2rem; margin-bottom: 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
+.post .cv h3:first-child { margin-top: 0; }
+/* CV entries: title on the left, dates right-aligned */
+.cv-entry { margin-bottom: 0.9rem; }
+.cv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.cv-date { white-space: nowrap; }
+/* Navbar: hide "about" link and search, keep only the theme toggle */
+.navbar .nav-item { display: none !important; }
+/* Theme toggle as emoji: current mode */
+#light-toggle i { display: none !important; }
+#light-toggle::before { content: "☀️"; font-size: 1.25rem; }
+html[data-theme="dark"] #light-toggle::before { content: "🌙"; }
 </style>
 
-<!-- TODO: rewrite in your own words. Draft below. -->
+<script>
+  // Two-state theme toggle (light <-> dark) instead of light -> dark -> system
+  toggleThemeSetting = () => {
+    const now = document.documentElement.getAttribute("data-theme");
+    setThemeSetting(now === "dark" ? "light" : "dark");
+  };
+</script>
 
-Hello, it's Taehyeon.
+<div class="intro" markdown="1">
 
-I'm a Computer Science student at KAIST and currently an undergraduate intern at [COCO Lab](https://coco-kaist.github.io/), [KAIST Graduate School of AI](https://gsai.kaist.ac.kr/), advised by [Hyunwoo Kim](https://hyunw.kim/).
+**Hello, it's Taehyeon.**
 
-I'm interested in **data-centric approaches to machine learning**, especially understanding _what a model knows and doesn't know_, and how to improve it toward what people actually want. More broadly, I care about **human-centered AI** and how AI interacts with people and society.
+I'm a Computer Science student at KAIST and currently an undergraduate intern at<br>
+[COCO Lab](https://coco-kaist.github.io/), [KAIST Graduate School of AI](https://gsai.kaist.ac.kr/), advised by [Hyunwoo Kim](https://hyunw.kim/).
 
-### Research Interests
+</div>
 
-- Data-centric AI
-- Understanding model capabilities and limitations
-- Human-centered AI
+<div class="cv">
 
-### Education
+<h3>Education</h3>
 
-**Korea Advanced Institute of Science and Technology (KAIST)** — Daejeon, South Korea<br>
-B.S. in Computer Science, Minor in Business and Technology Management · 2022 – Present
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Korea Advanced Institute of Science and Technology (KAIST)</strong></span><span class="cv-date">Feb 2022 – Feb 2028 (expected)</span></div>
+  <div>B.S. in Computer Science, Minor in Business and Technology Management</div>
+</div>
 
-### Experience
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Technische Universität Berlin</strong></span><span class="cv-date">Oct 2025 – Feb 2026</span></div>
+  <div>Exchange Student, Industrial Engineering and Management</div>
+</div>
 
-<!-- TODO: one entry per item. Most recent first. -->
+<h3>Experience</h3>
 
-**Role / Position** — Organization · YYYY – YYYY<br>
-One line on what you did.
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Undergraduate Researcher</strong> — <a href="https://coco-kaist.github.io/">COCO Lab</a>, KAIST Graduate School of AI</span><span class="cv-date">Aug 2026 – Present</span></div>
+</div>
 
-**Role / Position** — Organization · YYYY – YYYY<br>
-One line on what you did.
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Military Service</strong> — Republic of Korea Army</span><span class="cv-date">Apr 2024 – Sep 2025</span></div>
+  <div>Honorably discharged as a Sergeant.</div>
+</div>
+
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Campus Partner</strong> — NAVER D2SF</span><span class="cv-date">Sep 2023 – Mar 2024</span></div>
+  <div>Researched tech trends and sourced promising early-stage startups.</div>
+</div>
+
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Product Engineer</strong> — OAQ</span><span class="cv-date">Mar 2023 – Mar 2024</span></div>
+  <div>Early-stage member at a deep-tech startup, working on product commercialization.</div>
+</div>
+
+<h3>Scholarships</h3>
+
+<div class="cv-entry">
+  <div class="cv-head"><span><strong>Achievement Scholarship</strong> — Daejeon Youth Tomorrow Foundation</span><span class="cv-date">2026</span></div>
+</div>
+
+</div>
