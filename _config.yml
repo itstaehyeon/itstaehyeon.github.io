@@ -8,7 +8,7 @@ middle_name:
 last_name: Kim
 contact_note: # optional one-liner under the contact icons
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal website of Taehyeon Kim, Computer Science student at KAIST and undergraduate intern at COCO Lab, KAIST AI.
+  B.S. in CS at KAIST
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
