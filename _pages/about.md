@@ -29,18 +29,20 @@ latest_posts:
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&text=%EA%B9%80%ED%83%9C%ED%98%84&display=swap");
 /* Two-column layout (desktop): name, photo, links on the left; text on the right */
 @media (min-width: 768px) {
-  .post { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 3rem; }
+  .post { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 3rem; }
   .post > header.post-header { grid-column: 1; grid-row: 1; margin-bottom: 1rem; }
   .post > header .post-title { font-size: 1.6rem; line-height: 1.15; }
   .post > header .desc { font-size: 0.9rem; }
   .post > article { display: contents; }
-  .post .profile { grid-column: 1; grid-row: 2; float: none !important; width: 100% !important; margin: 0 0 1rem 0 !important; }
+  .post .profile { grid-column: 1; grid-row: 2 / span 2; align-self: start; float: none !important; width: 100% !important; margin: 0 !important; }
+  .post .profile figure { margin-bottom: 0; }
   .post article > .clearfix { display: contents; }
-  .post .intro { grid-column: 2; grid-row: 2 / span 3; } /* starts level with the photo top */
+  .post .intro { grid-column: 2; grid-row: 2; margin-top: 1.5rem; } /* starts one line (24px) below the photo top */
   .post .intro > :first-child { margin-top: 0; }
-  .post .cv { grid-column: 1 / -1; grid-row: 5; margin-top: 1.5rem; }
-  .post article > .social { grid-column: 1; grid-row: 3; text-align: left; }
-  .post article > .social .contact-icons { font-size: 1.6rem; }
+  .post .intro > :last-child { margin-bottom: 0; }
+  .post .cv { grid-column: 1 / -1; grid-row: 4; margin-top: 2.5rem; }
+  .post article > .social { grid-column: 2; grid-row: 3; align-self: end; margin: 0 0 1.5rem 0; text-align: left; } /* icons under the text; 24px gap above and below the block = vertically centered on the photo */
+  .post article > .social .contact-icons { font-size: 1.6rem; line-height: 1; }
 }
 /* Name in one weight (no bold first name) */
 .post-title .font-weight-bold { font-weight: inherit !important; }
@@ -108,9 +110,9 @@ footer a { color: inherit !important; text-decoration: underline; }
 
 **Hello, it's Taehyeon.**
 
-I'm a Computer Science student at KAIST and currently an undergraduate intern at [COCO Lab](https://coco-kaist.github.io/), [KAIST Graduate School of AI](https://gsai.kaist.ac.kr/), advised by [Hyunwoo Kim](https://hyunw.kim/).
+I'm a Computer Science student at KAIST and currently an undergraduate intern at [COCO Lab](https://coco-kaist.github.io/), [KAIST AI](https://gsai.kaist.ac.kr/), advised by [Hyunwoo Kim](https://hyunw.kim/).
 
-I believe data serves as the textbook that helps AI understand humankind, and beyond that, society and the world. From this perspective, I'm interested in how to evaluate what makes data good for a specific model, and how both the data and the evaluation criteria should change as the model grows through training. Ultimately, I hope that through data, models can learn the social intelligence that lets people understand and relate to one another, so that AI can coexist with humans in a way that benefits both.
+I believe data serves as the textbook that helps AI understand humankind, and beyond that, society and the world. From this perspective, I'm interested in how to evaluate what makes data good for a specific model, and how both the data and the evaluation criteria should change as the model grows through training. Ultimately, I hope models can truly learn the social intelligence that lets people understand and relate to one another, so that AI can coexist with humans in a way that benefits both.
 
 </div>
 
@@ -131,7 +133,8 @@ I believe data serves as the textbook that helps AI understand humankind, and be
 <h3>Experience</h3>
 
 <div class="cv-entry">
-  <div class="cv-head"><span><strong>Undergraduate Researcher</strong> — <a href="https://coco-kaist.github.io/">COCO Lab</a>, KAIST Graduate School of AI</span><span class="cv-date">Aug 2026 – Present</span></div>
+  <div class="cv-head"><span><strong>Undergraduate Researcher</strong> — <a href="https://coco-kaist.github.io/">COCO Lab</a>, KAIST AI</span><span class="cv-date">Aug 2026 – Present</span></div>
+  <div aria-hidden="true">&nbsp;</div> <!-- placeholder line: replace with a one-line description later -->
 </div>
 
 <div class="cv-entry">

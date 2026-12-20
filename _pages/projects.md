@@ -7,6 +7,7 @@ nav: false
 nav_order: 3
 display_categories: [work, fun]
 horizontal: false
+sitemap: false # hidden page: keep it out of search engines until it has content
 ---
 
 <!-- pages/projects.md -->
