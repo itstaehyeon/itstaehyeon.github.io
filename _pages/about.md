@@ -36,7 +36,7 @@ latest_posts:
   .post > article { display: contents; }
   .post .profile { grid-column: 1; grid-row: 2; float: none !important; width: 100% !important; margin: 0 0 1rem 0 !important; }
   .post article > .clearfix { display: contents; }
-  .post .intro { grid-column: 2; grid-row: 1 / span 4; }
+  .post .intro { grid-column: 2; grid-row: 2 / span 3; } /* starts level with the photo top */
   .post .intro > :first-child { margin-top: 0; }
   .post .cv { grid-column: 1 / -1; grid-row: 5; margin-top: 1.5rem; }
   .post article > .social { grid-column: 1; grid-row: 3; text-align: left; }
@@ -44,8 +44,8 @@ latest_posts:
 }
 /* Name in one weight (no bold first name) */
 .post-title .font-weight-bold { font-weight: inherit !important; }
-/* Korean name beside the English name */
-.post-title::after { content: "김태현"; font-family: "Noto Sans KR", sans-serif; font-size: inherit; font-weight: inherit; color: inherit; margin-left: 0.4em; }
+/* Korean name after the English name: "Taehyeon Kim, 김태현" (comma in Roboto, Hangul in Noto Sans KR) */
+.post-title::after { content: ", 김태현"; font-family: Roboto, "Noto Sans KR", sans-serif; font-size: inherit; font-weight: inherit; color: inherit; margin-left: -0.25em; /* cancels the space the theme leaves after "Kim" */ }
 /* Brand colors for affiliation links (from each site's own logo/theme) */
 article a[href^="https://coco-kaist.github.io"], article a[href^="https://hyunw.kim"] { color: #125FB8; }
 article a[href^="https://gsai.kaist.ac.kr"] { color: #004C98; }
@@ -65,6 +65,29 @@ html[data-theme="dark"] article a[href^="https://gsai.kaist.ac.kr"] { color: #80
 #light-toggle i { display: none !important; }
 #light-toggle::before { content: "☀️"; font-size: 1.25rem; }
 html[data-theme="dark"] #light-toggle::before { content: "🌙"; }
+/* ---------- Footer: small centered text under a thin line (not a fixed black bar) ---------- */
+footer { position: static !important; background: transparent !important; color: inherit !important; }
+footer .container { max-width: 900px; border-top: 1px solid rgba(127, 127, 127, 0.3); margin-top: 2.5rem !important; padding: 1rem 0 2rem !important; text-align: center; font-size: 0.75rem; opacity: 0.7; }
+footer a { color: inherit !important; text-decoration: underline; }
+/* ---------- Phones / narrow screens ---------- */
+@media (max-width: 767.98px) {
+  .post > header .post-title { font-size: 1.6rem; word-break: keep-all; } /* keep "김태현" on one line */
+  .post > article { display: flex; flex-direction: column; } /* order: photo, links, text */
+  .post .profile { order: 1; width: 200px !important; max-width: 60%; float: none !important; margin: 0 0 1rem 0 !important; }
+  .post article > .social { order: 2; text-align: left; margin-bottom: 1.5rem; }
+  .post article > .social .contact-icons { font-size: 1.6rem !important; }
+  .post article > .clearfix { order: 3; }
+  .cv-head { flex-direction: column; gap: 0; } /* date goes under the title */
+  .cv-date { font-size: 0.85em; opacity: 0.75; }
+  footer .container { max-width: none; width: auto; margin-left: 16px !important; margin-right: 16px !important; }
+}
+@media (max-width: 575.98px) {
+  /* No hamburger menu: keep the theme toggle visible at top-right */
+  #navbar .navbar-toggler { display: none !important; }
+  #navbar > .container { position: relative; min-height: 48px; }
+  #navbar .navbar-collapse { display: flex !important; }
+  #navbar .toggle-container { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); }
+}
 </style>
 
 <script>
@@ -73,6 +96,9 @@ html[data-theme="dark"] #light-toggle::before { content: "🌙"; }
     const now = document.documentElement.getAttribute("data-theme");
     setThemeSetting(now === "dark" ? "light" : "dark");
   };
+  // On phones the theme's menu is collapsed behind a hamburger; un-collapse it (only the toggle is inside)
+  var navMenu = document.getElementById("navbarNav");
+  if (navMenu) navMenu.classList.remove("collapse");
 </script>
 
 <div class="intro" markdown="1">
