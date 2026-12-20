@@ -83,6 +83,8 @@ footer a { color: inherit !important; text-decoration: underline; }
   .post article > .clearfix { order: 3; }
   .cv-head { flex-direction: column; gap: 0; } /* date goes under the title */
   .cv-date { font-size: 0.85em; opacity: 0.75; }
+  .post .intro > :last-child { margin-bottom: 0; }
+  .post .cv { margin-top: 3.7rem; } /* same gap as between the other sections */
   footer .container { max-width: none; width: auto; margin-left: 16px !important; margin-right: 16px !important; }
 }
 @media (max-width: 575.98px) {
