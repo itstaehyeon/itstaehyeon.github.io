@@ -49,9 +49,12 @@ latest_posts:
 /* Brand colors for affiliation links (from each site's own logo/theme) */
 article a[href^="https://coco-kaist.github.io"], article a[href^="https://hyunw.kim"] { color: #125FB8; }
 article a[href^="https://gsai.kaist.ac.kr"] { color: #004C98; }
+article a[href^="https://d2sf.naver.com"] { color: #03C75A; } /* NAVER green */
+article a[href^="https://www.oaqcorp.com"] { color: #444444; } /* OAQ: dark gray */
 /* Lighter tints in dark mode so the links stay readable */
 html[data-theme="dark"] article a[href^="https://coco-kaist.github.io"], html[data-theme="dark"] article a[href^="https://hyunw.kim"] { color: #7DA7D8; }
 html[data-theme="dark"] article a[href^="https://gsai.kaist.ac.kr"] { color: #80A6CC; }
+html[data-theme="dark"] article a[href^="https://www.oaqcorp.com"] { color: #BBBBBB; }
 /* Section spacing + thin line under each CV heading */
 .post .cv h3 { margin-top: 2.2rem; margin-bottom: 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
 .post .cv h3:first-child { margin-top: 0; }
@@ -66,8 +69,8 @@ html[data-theme="dark"] article a[href^="https://gsai.kaist.ac.kr"] { color: #80
 #light-toggle::before { content: "☀️"; font-size: 1.25rem; }
 html[data-theme="dark"] #light-toggle::before { content: "🌙"; }
 /* ---------- Footer: small centered text under a thin line (not a fixed black bar) ---------- */
-footer { position: static !important; background: transparent !important; color: inherit !important; }
-footer .container { max-width: 900px; border-top: 1px solid rgba(127, 127, 127, 0.3); margin-top: 2.5rem !important; padding: 1rem 0 2rem !important; text-align: center; font-size: 0.75rem; opacity: 0.7; }
+footer { position: static !important; background: transparent !important; color: inherit !important; border-top: none !important; margin-top: 0 !important; padding-top: 0 !important; } /* drop the theme's own full-width line */
+footer .container { width: calc(100% - 32px); max-width: 900px; margin-left: auto !important; margin-right: auto !important; border-top: 1px solid rgba(127, 127, 127, 0.3); margin-top: 2.5rem !important; padding: 1rem 0 2rem !important; text-align: center; font-size: 0.75rem; opacity: 0.7; }
 footer a { color: inherit !important; text-decoration: underline; }
 /* ---------- Phones / narrow screens ---------- */
 @media (max-width: 767.98px) {
@@ -105,8 +108,9 @@ footer a { color: inherit !important; text-decoration: underline; }
 
 **Hello, it's Taehyeon.**
 
-I'm a Computer Science student at KAIST and currently an undergraduate intern at<br>
-[COCO Lab](https://coco-kaist.github.io/), [KAIST Graduate School of AI](https://gsai.kaist.ac.kr/), advised by [Hyunwoo Kim](https://hyunw.kim/).
+I'm a Computer Science student at KAIST and currently an undergraduate intern at [COCO Lab](https://coco-kaist.github.io/), [KAIST Graduate School of AI](https://gsai.kaist.ac.kr/), advised by [Hyunwoo Kim](https://hyunw.kim/).
+
+I believe data serves as the textbook that helps AI understand humankind, and beyond that, society and the world. From this perspective, I'm interested in how to evaluate what makes data good for a specific model, and how both the data and the evaluation criteria should change as the model grows through training. Ultimately, I hope that through data, models can learn the social intelligence that lets people understand and relate to one another, so that AI can coexist with humans in a way that benefits both.
 
 </div>
 
@@ -115,7 +119,7 @@ I'm a Computer Science student at KAIST and currently an undergraduate intern at
 <h3>Education</h3>
 
 <div class="cv-entry">
-  <div class="cv-head"><span><strong>Korea Advanced Institute of Science and Technology (KAIST)</strong></span><span class="cv-date">Feb 2022 – Feb 2028 (expected)</span></div>
+  <div class="cv-head"><span><strong>Korea Advanced Institute of Science and Technology (KAIST)</strong></span><span class="cv-date">Feb 2022 – Present</span></div>
   <div>B.S. in Computer Science, Minor in Business and Technology Management</div>
 </div>
 
@@ -136,12 +140,12 @@ I'm a Computer Science student at KAIST and currently an undergraduate intern at
 </div>
 
 <div class="cv-entry">
-  <div class="cv-head"><span><strong>Campus Partner</strong> — NAVER D2SF</span><span class="cv-date">Sep 2023 – Mar 2024</span></div>
+  <div class="cv-head"><span><strong>Campus Partner</strong> — <a href="https://d2sf.naver.com/en">NAVER D2SF</a></span><span class="cv-date">Sep 2023 – Mar 2024</span></div>
   <div>Researched tech trends and sourced promising early-stage startups.</div>
 </div>
 
 <div class="cv-entry">
-  <div class="cv-head"><span><strong>Product Engineer</strong> — OAQ</span><span class="cv-date">Mar 2023 – Mar 2024</span></div>
+  <div class="cv-head"><span><strong>Product Engineer</strong> — <a href="https://www.oaqcorp.com/">OAQ</a></span><span class="cv-date">Mar 2023 – Mar 2024</span></div>
   <div>Early-stage member at a deep-tech startup, working on product commercialization.</div>
 </div>
 
