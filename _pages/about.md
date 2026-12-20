@@ -40,7 +40,7 @@ latest_posts:
   .post .intro { grid-column: 2; grid-row: 2; margin-top: 1.5rem; } /* starts one line (24px) below the photo top */
   .post .intro > :first-child { margin-top: 0; }
   .post .intro > :last-child { margin-bottom: 0; }
-  .post .cv { grid-column: 1 / -1; grid-row: 4; margin-top: 2.5rem; }
+  .post .cv { grid-column: 1 / -1; grid-row: 4; margin-top: 4rem; }
   .post article > .social { grid-column: 2; grid-row: 3; align-self: end; margin: 0 0 1.5rem 0; text-align: left; } /* icons under the text; 24px gap above and below the block = vertically centered on the photo */
   .post article > .social .contact-icons { font-size: 1.6rem; line-height: 1; }
 }
@@ -58,7 +58,7 @@ html[data-theme="dark"] article a[href^="https://coco-kaist.github.io"], html[da
 html[data-theme="dark"] article a[href^="https://gsai.kaist.ac.kr"] { color: #80A6CC; }
 html[data-theme="dark"] article a[href^="https://www.oaqcorp.com"] { color: #BBBBBB; }
 /* Section spacing + thin line under each CV heading */
-.post .cv h3 { margin-top: 2.2rem; margin-bottom: 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
+.post .cv h3 { font-size: 1.5rem; margin-top: 3.7rem; margin-bottom: 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
 .post .cv h3:first-child { margin-top: 0; }
 /* CV entries: title on the left, dates right-aligned */
 .cv-entry { margin-bottom: 0.9rem; }
