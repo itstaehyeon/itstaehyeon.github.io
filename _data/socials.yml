@@ -1,7 +1,7 @@
 # Social links shown on the about page (order = display order).
 # Docs: https://github.com/george-gca/jekyll-socials
-email: kimth9939@kaist.ac.kr # TODO: your email
+email: kimth9939@kaist.ac.kr
 github_username: itstaehyeon
-# linkedin_username: # TODO: taehyeon-kim-3737b3280/
+linkedin_username: taehyeon-kim-3737b3280
 # cv_pdf: /assets/pdf/cv.pdf # put your CV at assets/pdf/cv.pdf, then uncomment
 # scholar_userid: # Google Scholar ID, once you have papers
