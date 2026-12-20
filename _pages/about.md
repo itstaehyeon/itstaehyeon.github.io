@@ -6,7 +6,7 @@ subtitle: B.S. in Computer Science (Minor in Business and Technology Management)
 
 profile:
   align: right
-  image: prof_pic.jpg # add your photo as assets/img/prof_pic.jpg, then uncomment
+  image: prof_pic.JPG # add your photo as assets/img/prof_pic.JPG
   image_circular: false
 
 # Features kept OFF for now. Flip to true once you have content.
