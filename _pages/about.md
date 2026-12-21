@@ -40,7 +40,7 @@ latest_posts:
   .post .intro > :first-child { margin-top: 0; }
   .post .intro > :last-child { margin-bottom: 0; }
   .post .cv { grid-column: 1 / -1; grid-row: 4; margin-top: 4rem; }
-  .post article > .social { grid-column: 2; grid-row: 3; align-self: end; margin: 0 0 1.5rem 0; text-align: left; } /* icons under the text; 24px gap above and below the block = vertically centered on the photo */
+  .post article > .social { grid-column: 2; grid-row: 3; align-self: end; margin: 1rem 0 1.5rem 0; text-align: left; } /* icons under the text; margin-top keeps a paragraph-sized gap when the text is taller than the photo (narrow windows); 24px gap above and below the block = vertically centered on the photo */
   .post article > .social .contact-icons { font-size: 1.6rem; line-height: 1; }
 }
 /* Name in one weight (no bold first name) */
